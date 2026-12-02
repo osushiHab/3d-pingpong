@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>PING PONG ARENA — 3D卓球</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='11' r='7' fill='%23fff'/%3E%3Crect x='13' y='17' width='6' height='12' rx='3' fill='%23ff5f6d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" aria-label="3D卓球ゲーム"></canvas>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+
+  <!-- ======== HUD ======== -->
+  <div id="hud" class="hidden">
+    <div id="board">
+      <div class="team me">
+        <div class="nm">YOU</div>
+        <div class="sc" id="sMe">0</div>
+      </div>
+      <div class="mid">
+        <div class="fmt">11点マッチ<span id="deuceTag" class="deuce hidden">デュース</span></div>
+        <div class="srv"><i class="dot" id="serveDot"></i><span id="srvTxt">サーブ: YOU</span></div>
+      </div>
+      <div class="team cpu">
+        <div class="sc" id="sCpu">0</div>
+        <div class="nm">CPU</div>
+      </div>
+    </div>
+
+    <div id="side">
+      <div class="stat"><span class="k">ラリー</span><b id="rallyNum">0</b></div>
+      <div class="stat"><span class="k">ベスト</span><b id="bestNum">0</b></div>
+      <div class="stat"><span class="k">球速</span><b id="speedNum">0<i>km/h</i></b></div>
+      <div class="stat diff"><span class="k">難易度</span><b id="diffNum">ふつう</b></div>
+    </div>
+
+    <div id="toast"><div class="t1" id="toastMain"></div><div class="t2" id="toastSub"></div></div>
+    <div id="prompt" class="hidden"><span class="tap">TAP</span> でサーブ <span class="sub">スペース / タップ</span></div>
+  </div>
+
+  <!-- ======== TITLE ======== -->
+  <div id="title" class="screen">
+    <div class="panel">
+      <div class="kicker">3D TABLE TENNIS</div>
+      <h1>PING PONG<span>ARENA</span></h1>
+      <p class="lead">ラケットを走らせろ。強く振るほど、ボールは牙をむく。</p>
+
+      <div class="diffs" id="diffs">
+        <button class="diff-btn" data-diff="easy"><b>かんたん</b><span>ゆったりラリー</span></button>
+        <button class="diff-btn active" data-diff="normal"><b>ふつう</b><span>本気のラリー</span></button>
+        <button class="diff-btn" data-diff="hard"><b>むずかしい</b><span>容赦なしスマッシュ</span></button>
+      </div>
+
+      <button id="startBtn" class="primary">ゲームスタート</button>
+
+      <div class="howto">
+        <div><i class="ic mouse"></i><span>マウスでラケット移動</span></div>
+        <div><i class="ic drag"></i><span>スマホはドラッグ</span></div>
+        <div><i class="ic space"></i><span>スペース / タップでサーブ</span></div>
+      </div>
+      <div class="foot">11点先取・2点差デュース／音が出ます</div>
+    </div>
+  </div>
+
+  <!-- ======== RESULT ======== -->
+  <div id="result" class="screen hidden">
+    <div class="panel result-panel">
+      <div class="kicker" id="resKicker">MATCH RESULT</div>
+      <h2 id="resTitle">WIN</h2>
+      <div class="scoreline"><span id="resMe">0</span><i>−</i><span id="resCpu">0</span></div>
+      <div class="resStats">
+        <div><span>最長ラリー</span><b id="resRally">0</b></div>
+        <div><span>最高球速</span><b id="resSpeed">0<i>km/h</i></b></div>
+        <div><span>難易度</span><b id="resDiff">ふつう</b></div>
+      </div>
+      <button id="retryBtn" class="primary">もう一回</button>
+      <button id="menuBtn" class="ghost">難易度を変える</button>
+    </div>
+  </div>
+
+  <!-- ======== controls ======== -->
+  <button id="serveBtn" class="hidden">サーブ</button>
+  <button id="muteBtn" title="サウンド" aria-label="サウンド切り替え"><span id="muteIcon">♪</span></button>
+  <div id="loading">LOADING…</div>
+</div>
+<script type="module" src="./game.js"></script>
+</body>
+</html>
